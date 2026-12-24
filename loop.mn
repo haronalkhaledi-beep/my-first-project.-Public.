@@ -1,0 +1,15 @@
+
+print("STUDENT LEVEL ANALYZER")
+
+grade = float(input("Enter your grade: "))
+
+if grade >= 16:
+    print("Excellent!")
+elif grade >= 14:
+    print("Very Good!")
+elif grade >= 10:
+    print("You Passed!")
+else:
+    print("You Failed!")
+
+print("Analysis completed.")
