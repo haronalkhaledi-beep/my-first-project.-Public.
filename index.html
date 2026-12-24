@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Land of Creativity | AI Studio</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090b0a;
+  color: #f3f3f3;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #202522;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #27c878;
+}
+
+.status {
+  color: #27c878;
+  font-size: 11px;
+  border: 1px solid #245d40;
+  padding: 7px 12px;
+  border-radius: 20px;
+}
+
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 55px 20px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 6vw, 48px);
+  margin-bottom: 13px;
+}
+
+.hero h1 span {
+  color: #27c878;
+}
+
+.hero p {
+  color: #929b95;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.panel {
+  background: #111512;
+  border: 1px solid #26332a;
+  border-radius: 16px;
+  padding: 25px;
+}
+
+.section-title {
+  font-size: 17px;
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  color: #c2cbc4;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+textarea, select, input {
+  width: 100%;
+  background: #090d0a;
+  border: 1px solid #29352d;
+  color: white;
+  padding: 14px;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+textarea:focus, select:focus, input:focus {
+  border-color: #27c878;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 9px;
+  padding: 14px 20px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.generate {
+  background: #20bd70;
+  color: #06130b;
+  width: 100%;
+  transition: 0.2s;
+}
+
+.generate:active {
+  transform: scale(0.98);
+}
+
+.output {
+  margin-top: 25px;
+  background: #0b100d;
+  border: 1px solid #26332a;
+  border-radius: 12px;
+  padding: 20px;
+  display: none;
+}
+
+.output h3 {
+  color: #27c878;
+  margin-bottom: 15px;
+}
+
+#result {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  color: #d4ddd6;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.secondary {
+  background: #242d27;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #657068;
+  font-size: 12px;
+}
+
+@media(max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  main {
+    padding-top: 38px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">LAND OF <span>CREATIVITY</span></div>
+  <div class="status">AI STUDIO</div>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>Your Ideas. <span>Your Music.</span></h1>
+  <p>
+    Transform your imagination into original song lyrics.
+    Create your own musical world.
+  </p>
+</section>
+
+<section class="panel">
+
+  <h2 class="section-title">Create Your Song</h2>
+
+  <label for="idea">What's your song about?</label>
+  <textarea id="idea"
+    placeholder="Describe your story, emotions or idea..."></textarea>
+
+  <div class="grid">
+
+    <div>
+      <label for="language">Language</label>
+      <select id="language">
+        <option>English</option>
+        <option>Arabic</option>
+        <option>French</option>
+        <option>Spanish</option>
+        <option>German</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="genre">Music Genre</label>
+      <select id="genre">
+        <option>Dark Pop</option>
+        <option>Jazz</option>
+        <option>R&B</option>
+        <option>Pop</option>
+        <option>Alternative</option>
+        <option>Country</option>
+        <option>Electronic</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="mood">Mood</label>
+      <select id="mood">
+        <option>Dark</option>
+        <option>Melancholic</option>
+        <option>Romantic</option>
+        <option>Dreamy</option>
+        <option>Energetic</option>
+        <option>Mysterious</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="voice">Vocal Style</label>
+      <select id="voice">
+        <option>Female</option>
+        <option>Male</option>
+        <option>Duet</option>
+      </select>
+    </div>
+
+  </div>
+
+  <label for="structure">Song Structure</label>
+  <select id="structure">
+    <option>Verse - Chorus - Verse - Bridge - Chorus</option>
+    <option>Verse - Chorus - Verse - Chorus</option>
+    <option>Intro - Verse - Chorus - Outro</option>
+  </select>
+
+  <button class="generate" onclick="generateSong()">
+    CREATE MY SONG
+  </button>
+
+  <div class="output" id="output">
+    <h3>Your Creative Workspace</h3>
+    <div id="result"></div>
+
+    <div class="actions">
+      <button class="secondary" onclick="copySong()">
+        COPY
+      </button>
+      <button class="secondary" onclick="clearSong()">
+        CLEAR
+      </button>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<footer>
+  LAND OF CREATIVITY © 2026
+  <br><br>
+  Where imagination becomes art.
+</footer>
+
+<script>
+
+function generateSong() {
+  const idea = document.getElementById("idea").value.trim();
+
+  if (!idea) {
+    alert("Please describe your song idea first.");
+    return;
+  }
+
+  const language = document.getElementById("language").value;
+  const genre = document.getElementById("genre").value;
+  const mood = document.getElementById("mood").value;
+  const voice = document.getElementById("voice").value;
+  const structure = document.getElementById("structure").value;
+
+  const result =
+`LAND OF CREATIVITY
+SONG CREATION REQUEST
+
+IDEA:
+${idea}
+
+LANGUAGE: ${language}
+GENRE: ${genre}
+MOOD: ${mood}
+VOCAL STYLE: ${voice}
+STRUCTURE: ${structure}
+
+Your song configuration is ready.
+
+AI GENERATION: Awaiting AI API connection.`;
+
+  document.getElementById("result").textContent = result;
+  document.getElementById("output").style.display = "block";
+}
+
+function copySong() {
+  const text = document.getElementById("result").textContent;
+
+  navigator.clipboard.writeText(text)
+    .then(() => alert("Copied successfully!"))
+    .catch(() => alert("Copy is unavailable in this browser."));
+}
+
+function clearSong() {
+  document.getElementById("idea").value = "";
+  document.getElementById("output").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
